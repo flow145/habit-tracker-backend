@@ -52,6 +52,7 @@ jobs:
       DATABASE_NAME: habit_tracker_test
       DATABASE_MAINTENANCE: postgres
       DATABASE_PORT: 5432
+      CORS_ORIGINS: http://localhost:3000
     steps:
       - name: Checkout
         uses: actions/checkout@v7

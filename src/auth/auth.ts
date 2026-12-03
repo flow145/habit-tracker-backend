@@ -3,6 +3,7 @@ import { emailOTP } from 'better-auth/plugins/email-otp'
 
 import { env, isStagingEnv } from '#/config/env.ts'
 import { db } from '#/db/connection.ts'
+import { closeUserConnections } from '#/sync/connections.ts'
 
 import { sendVerificationOTP } from './email-otp.ts'
 
@@ -19,6 +20,7 @@ export const authOptions = {
   user: {
     deleteUser: {
       enabled: true,
+      afterDelete: async (user) => closeUserConnections(user.id),
     },
   },
   ...(isStagingEnv() && {

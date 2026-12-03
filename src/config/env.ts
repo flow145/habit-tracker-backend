@@ -26,14 +26,13 @@ const envSchema = z.object({
 
   CORS_ORIGINS: z
     .string()
-    .default('')
     .transform((value) =>
       value
         .split(',')
         .map((origin) => origin.trim())
         .filter(Boolean),
     )
-    .pipe(z.array(httpUrlOrLocalhost)),
+    .pipe(z.array(httpUrlOrLocalhost).min(1)),
 
   RATE_LIMIT_WINDOW_MS: z.coerce
     .number()
