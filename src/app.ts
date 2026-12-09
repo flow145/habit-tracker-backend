@@ -7,7 +7,7 @@ import rateLimit from 'express-rate-limit'
 import helmet from 'helmet'
 
 import { auth } from '#/auth/auth.ts'
-import { env } from '#/config/env.ts'
+import { env, isProdEnv } from '#/config/env.ts'
 import { httpLogger, logger } from '#/config/logger.ts'
 import { healthRouter } from '#/health/health.ts'
 
@@ -16,6 +16,12 @@ export const createApp = (authHandler: RequestHandler = toNodeHandler(auth)) => 
 
   app.use(cookieParser())
   app.use(helmet())
+  if (!isProdEnv()) {
+    app.use((_req, res, next) => {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+      next()
+    })
+  }
   app.use(compression())
   app.use(cors({ origin: env.CORS_ORIGINS, credentials: true }))
   app.use(

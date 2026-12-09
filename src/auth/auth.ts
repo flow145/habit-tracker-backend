@@ -1,7 +1,7 @@
 import { type BetterAuthOptions, betterAuth } from 'better-auth'
 import { emailOTP } from 'better-auth/plugins/email-otp'
 
-import { env, isStagingEnv } from '#/config/env.ts'
+import { env } from '#/config/env.ts'
 import { db } from '#/db/connection.ts'
 import { closeUserConnections } from '#/sync/connections.ts'
 
@@ -23,11 +23,6 @@ export const authOptions = {
       afterDelete: async (user) => closeUserConnections(user.id),
     },
   },
-  ...(isStagingEnv() && {
-    advanced: {
-      defaultCookieAttributes: { sameSite: 'none', secure: true },
-    },
-  }),
 } satisfies BetterAuthOptions
 
 export const auth = betterAuth(authOptions)
