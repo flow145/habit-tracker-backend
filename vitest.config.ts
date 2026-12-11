@@ -7,6 +7,7 @@ export default defineConfig({
     restoreMocks: true,
     pool: 'threads',
     maxWorkers: 1,
+    globalSetup: ['tests/setup.ts'],
   },
   plugins: [],
 })
