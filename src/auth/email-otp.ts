@@ -5,6 +5,8 @@ import { Resend } from 'resend'
 import { env, isDevEnv, isTestEnv } from '#/config/env.ts'
 import { logger } from '#/config/logger.ts'
 
+import { clearResendCooldown } from './otp-resend-cooldown.ts'
+
 type SendVerificationOTP = EmailOTPOptions['sendVerificationOTP']
 type OTPType = Parameters<SendVerificationOTP>[0]['type']
 
@@ -60,6 +62,7 @@ export const sendVerificationOTP: SendVerificationOTP = async ({ email, otp, typ
       { resendError: { name: error.name, statusCode: error.statusCode }, type },
       'Failed to send authentication OTP email',
     )
+    await clearResendCooldown(email, type)
     throw error
   }
 

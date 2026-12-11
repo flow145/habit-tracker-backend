@@ -6,6 +6,7 @@ import { db } from '#/db/connection.ts'
 import { closeUserConnections } from '#/sync/connections.ts'
 
 import { sendVerificationOTP } from './email-otp.ts'
+import { otpResendCooldownHooks } from './otp-resend-cooldown.ts'
 
 export const authOptions = {
   appName: 'Habit Tracker',
@@ -14,6 +15,7 @@ export const authOptions = {
   database: db,
   trustedOrigins: env.CORS_ORIGINS,
   plugins: [emailOTP({ sendVerificationOTP })],
+  hooks: otpResendCooldownHooks,
   emailVerification: {
     autoSignInAfterVerification: true,
   },
